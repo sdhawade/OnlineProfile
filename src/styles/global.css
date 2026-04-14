@@ -1,0 +1,105 @@
+/* 
+  Global CSS Variables and Theme Definitions
+  Supports Light, Dark, Bright, and OS Default themes.
+*/
+
+:root {
+  /* Default to Light Theme */
+  --bg-color: #f7f9fa;
+  --text-color: #1a1a1a;
+  --text-muted: #555555;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+/* OS Default Dark Mode Override */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="bright"]) {
+    --bg-color: #121212;
+    --text-color: #f3f4f6;
+    --text-muted: #9ca3af;
+    --primary: #60a5fa;
+    --primary-hover: #93c5fd;
+    --surface: #1e1e1e;
+    --border: #374151;
+    --glass-bg: rgba(30, 30, 30, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Explicit Dark Theme */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #f3f4f6;
+  --text-muted: #9ca3af;
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --surface: #1e1e1e;
+  --border: #374151;
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+/* Explicit Light Theme (forces light even if OS is dark) */
+[data-theme="light"] {
+  --bg-color: #f7f9fa;
+  --text-color: #1a1a1a;
+  --text-muted: #4b5563;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+
+/* Explicit Bright Theme (Vibrant and high contrast) */
+[data-theme="bright"] {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --text-muted: #333333;
+  --primary: #ff1493;
+  --primary-hover: #e01181;
+  --surface: #fff0f5;
+  --border: #ff69b4;
+  --glass-bg: rgba(255, 240, 245, 0.8);
+  --glass-border: rgba(255, 20, 147, 0.3);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', 'Outfit', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}

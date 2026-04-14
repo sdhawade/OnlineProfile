@@ -1,0 +1,80 @@
+---
+// ThemeToggle.astro
+---
+
+<div class="theme-toggle" aria-label="Theme Toggle">
+  <button data-set-theme="" title="System Default">💻</button>
+  <button data-set-theme="light" title="Light Theme">☀️</button>
+  <button data-set-theme="dark" title="Dark Theme">🌙</button>
+  <button data-set-theme="bright" title="Bright Theme">✨</button>
+</div>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+  }
+
+  .theme-toggle button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+  }
+
+  .theme-toggle button:hover {
+    background: var(--surface);
+    transform: scale(1.1);
+  }
+
+  .theme-toggle button.active {
+    background: var(--border);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+</style>
+
+<script>
+  // Script executes on the client
+  const buttons = document.querySelectorAll('.theme-toggle button');
+  const root = document.documentElement;
+
+  function setActiveButton(theme) {
+    buttons.forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-set-theme') === (theme || '')) {
+        btn.classList.add('active');
+      }
+    });
+  }
+
+  // Initialize
+  const savedTheme = localStorage.getItem('theme');
+  setActiveButton(savedTheme);
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-set-theme');
+      if (theme) {
+        root.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+      } else {
+        root.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+      }
+      setActiveButton(theme);
+    });
+  });
+</script>
